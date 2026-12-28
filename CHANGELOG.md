@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Replace StandardJS with ESLint and neostandard for JavaScript.
+  `npm run lint` now also checks Markdown with markdownlint-cli2 locally
+  and in CI.
+
 ## [0.5.2] - 2026-12-14
 
 ### Changed

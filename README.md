@@ -28,8 +28,9 @@ network addresses, including through redirects.
 
 When looking up user-supplied addresses or actor URLs, pass a Fetch-compatible
 function through `options.fetch` that enforces your network policy, including
-checks on resolved IP addresses and redirect destinations. Both discovery functions pass
-this fetch function to their verification lookups when `verify` is enabled.
+checks on resolved IP addresses and redirect destinations. Both discovery
+functions pass this fetch function to their verification lookups when
+`verify` is enabled.
 The `verify` option checks identity consistency; it does not provide SSRF
 protection.
 
@@ -115,7 +116,8 @@ and path are not converted or decoded.
 
 ### `webfingerOf(actorId, options = {})`
 
-An async function that returns a WebFinger address string, or `null` if none can be found.
+An async function that returns a WebFinger address string, or `null` if none can
+be found.
 
 - `actorId`: an ActivityPub actor URL.
 - `options.fetch`: an optional Fetch-compatible function. Defaults to global
@@ -180,11 +182,13 @@ and does not return a Promise.
 
 Recognizes these field names in precedence order:
 
+<!-- markdownlint-disable MD013 -- Table rows cannot be soft-wrapped. -->
 | Value | Field names, highest precedence first |
 | --- | --- |
 | WebFinger address | `webfinger`, `wf:webfinger`, `https://purl.archive.org/socialweb/webfinger#webfinger` |
 | Username | `preferredUsername`, `as:preferredUsername`, `https://www.w3.org/ns/activitystreams#preferredUsername` |
 | Actor ID | `id`, `@id` |
+<!-- markdownlint-enable MD013 -->
 
 For each value, the first present field is selected; an invalid value does not
 cause later spellings to be tried. Fields must contain strings, rather than
@@ -227,13 +231,16 @@ Use [GitHub Issues](https://github.com/social-web-foundation/activitypub-webfing
 for questions, bug reports, and proposed changes. Please discuss substantial
 changes with the maintainer before submitting a pull request.
 
-Install dependencies, check StandardJS style, and run the tests from a local checkout:
+Install dependencies, run the linters, and run the tests from a local checkout.
 
 ```sh
 npm install
 npm run lint
 npm test
 ```
+
+`npm run lint` checks JavaScript with ESLint and neostandard (`lint:js`) and
+Markdown with markdownlint-cli2 (`lint:md`).
 
 Tests use Node's built-in test runner and `@evanp/activitypub-nock`.
 
